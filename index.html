@@ -88,8 +88,11 @@
   .btn-ghost:hover{border-color:rgba(196,181,253,.55);color:var(--lilac)}
   .nav .btn{padding:10px 20px;min-height:42px}
 
-  .hero{padding-top:92px;padding-bottom:30px;position:relative}
-  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+  .hero{padding-top:76px;padding-bottom:30px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center;margin-top:46px}
+  .hero-grid .lede{margin-top:0}
+  h1.hero-title{font-size:clamp(40px,5.35vw,70px);line-height:1.08;white-space:nowrap}
+  h1.hero-title .line{display:inline}
   .hero-grid>*,.about-grid>*,.toolkit-grid>*,.work-grid>*,.journey>*,.contact-grid>*,.p-grid>*{min-width:0}
   .eyebrow{display:inline-flex;align-items:center;gap:10px;max-width:100%;font-family:var(--mono);font-size:12.5px;
     letter-spacing:.09em;text-transform:uppercase;color:var(--lilac);
@@ -335,6 +338,93 @@
   .research-card p{color:var(--ink-2);margin:12px 0 0;font-size:16px}
   .research-card p strong{color:var(--ink)}
 
+  /* ===== Light / dark rhythm =====
+     Dark purple stays the identity (hero, work, contact, footer).
+     Long-form sections sit on warm white / pale lavender bands so the
+     eye rests; a soft warm amber marks security/lab highlights only. */
+  .progress{background:linear-gradient(90deg,var(--violet),var(--amber))}
+  .eyebrow i,.id-head .live i{background:var(--amber)}
+  .hero-meta i{background:var(--amber)}
+  .chip.hot{color:#ecc987;border-color:rgba(232,195,126,.48);background:rgba(217,164,65,.10)}
+  .chip.hot:hover{border-color:rgba(232,195,126,.8);color:#f4ddab}
+  .p-kind{color:#ecc987;border-color:rgba(232,195,126,.45);background:rgba(217,164,65,.10)}
+  .see,.p-link{color:#ecc987}
+  .proof-row .count{color:#ecc987;border-color:rgba(232,195,126,.45);background:rgba(217,164,65,.10)}
+  a.contact-link:hover{border-color:rgba(232,195,126,.55)}
+  footer{margin-top:0}
+  /* Dark sections between light bands: stronger card contrast */
+  .dark-solo{padding-top:92px;padding-bottom:92px}
+  #work .work-card,#cat-data .project{background:linear-gradient(170deg,#211240,#140b28);
+    border-color:rgba(196,181,253,.30);box-shadow:0 24px 50px rgba(0,0,0,.38)}
+  #work .work-card.first,#cat-data .project.first{background:linear-gradient(170deg,#381c6b,#170d30);
+    border-color:rgba(196,181,253,.55)}
+  /* Light bands: full-bleed via ::before, content stays in .wrap */
+  .band{position:relative;isolation:isolate;color:var(--ink);
+    --ink:#21153d; --ink-2:#463a63; --ink-3:#6a5b90;
+    --line:rgba(76,45,140,.20); --line-soft:rgba(76,45,140,.12);
+    --panel:#ffffff; --panel-2:#ffffff; --lilac:#6d28d9; --rose:#a12c64}
+  .band::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;
+    transform:translateX(-50%);z-index:-1;border-top:1px solid rgba(76,45,140,.14)}
+  .band-light::before{background:linear-gradient(180deg,#fdfbf6,#f8f3fd)}
+  .band-lav::before{background:linear-gradient(180deg,#f0e9fb,#e9e0f8)}
+  .band-first{padding-top:92px;padding-bottom:24px}
+  .band-continue{padding-top:68px;padding-bottom:92px}
+  .band-solo{padding-top:92px;padding-bottom:92px}
+  .band-after-hero{margin-top:58px}
+  .band .sec-num{-webkit-text-stroke-color:rgba(109,40,217,.45)}
+  .band .sec-sub,.band .about-body p,.band .layer p,.band .foundation p,
+  .band .step p,.band .project p,.band .research-card p{color:var(--ink-2)}
+  .band .about-side p{color:var(--ink-2)}
+  .band .chip{background:#ffffff;color:var(--ink-2);border-color:var(--line)}
+  .band .chip:hover{border-color:rgba(109,40,217,.55);color:var(--lilac)}
+  .band .chip.hot{color:#8a5a12;border-color:rgba(166,111,24,.45);background:rgba(217,164,65,.10)}
+  .band .chip.hot:hover{border-color:rgba(166,111,24,.75);color:#6f4708}
+  .band .chip.rose{color:#a12c64;border-color:rgba(190,24,93,.35);background:rgba(233,168,201,.16)}
+  .band .chip.rose:hover{border-color:rgba(190,24,93,.6);color:#831843}
+  .band .btn-ghost{border-color:var(--line);color:var(--ink);background:#ffffff}
+  .band .btn-ghost:hover{border-color:rgba(109,40,217,.55);color:var(--lilac)}
+  /* About */
+  .band .portrait .frame::before{border-color:rgba(109,40,217,.42)}
+  .band .portrait .frame img{border-color:rgba(109,40,217,.35);box-shadow:0 28px 52px rgba(76,45,140,.22)}
+  .band .fact:hover{background:rgba(109,40,217,.05)}
+  /* Toolkit + journey + foundation cards: white on the band */
+  .band .layer,.band .step,.band .foundation,.band .project,.band .research-card{
+    background:#ffffff;border-color:var(--line);box-shadow:0 20px 44px rgba(76,45,140,.10)}
+  .band .layer:hover,.band .step:hover{border-color:rgba(109,40,217,.42)}
+  .band .layer.first,.band .step.now,.band .project.first{
+    background:linear-gradient(170deg,#e7ddfb,#ffffff);border-color:rgba(109,40,217,.45)}
+  .band .layer .ghost,.band .foundation .ghostword{color:rgba(109,40,217,.07)}
+  .band .direction-note{border-color:rgba(166,111,24,.42);background:rgba(217,164,65,.07);color:var(--ink-2)}
+  .band .direction-note strong{color:#8a5a12}
+  .band .clients-label{color:var(--ink-2)}
+  .band .clients li{color:var(--ink-2)}
+  .band .clients li::before{background:#b07d2b}
+  .band .journey::before{background:linear-gradient(90deg,transparent,rgba(109,40,217,.38),transparent)}
+  .band .step .node-dot{border-color:#8b7bb5;background:#fdfbf6}
+  .band .step.now .node-dot{border-color:var(--lilac);background:var(--violet);box-shadow:0 0 0 6px rgba(217,164,65,.16)}
+  .band .step .when{color:var(--ink-2)}
+  .band .step.now .when{color:#8a5a12}
+  /* Projects on light */
+  .band .p-kind{color:#8a5a12;border-color:rgba(166,111,24,.45);background:rgba(217,164,65,.10)}
+  .band .p-kind.plain{color:var(--ink-2);border-color:var(--line);background:#f8f3fd}
+  .band .p-kind.rose{color:#a12c64;border-color:rgba(190,24,93,.35);background:rgba(233,168,201,.16)}
+  .band .p-num{color:var(--ink-3)} .band .p-num b{color:var(--lilac)}
+  .band .evidence{border-color:var(--line);box-shadow:0 14px 32px rgba(76,45,140,.12)}
+  .band figcaption{color:var(--ink-2)} .band figcaption strong{color:var(--ink)}
+  .band .steps li{color:var(--ink-2)} .band .steps .n{color:#8a5a12}
+  .band .evidence-note{border-color:rgba(166,111,24,.42);background:rgba(217,164,65,.07);color:var(--ink-2)}
+  .band .evidence-note .t{color:#8a5a12}
+  .band .p-link{color:#8a5a12}
+  /* The terminal panel stays dark inside the light band */
+  .band .logpanel{--ink:#f1ecff;--ink-2:#c9bfe6;--ink-3:#ab9cd2;--lilac:#c4b5fd;
+    --line-soft:rgba(196,181,253,.14);color:var(--ink);box-shadow:0 20px 44px rgba(33,21,61,.28)}
+  @media (max-width:760px){
+    .dark-solo,.band-solo{padding-top:76px;padding-bottom:76px}
+    .band-first{padding-top:76px;padding-bottom:18px}
+    .band-continue{padding-top:56px;padding-bottom:76px}
+    .band-after-hero{margin-top:42px}
+  }
+
   .js .reveal{opacity:1;transform:translateY(14px);transition:opacity .65s ease,transform .65s cubic-bezier(.22,.61,.36,1)}
   .js .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){
@@ -370,8 +460,11 @@
     .nav-links{display:none}
     .nav .btn{margin-left:auto;padding:9px 16px;font-size:14.5px}
     .hero{padding-top:56px;padding-bottom:10px}
+    .hero-grid{margin-top:36px}
     .eyebrow{font-size:11px;letter-spacing:.06em;padding:9px 14px;line-height:1.65}
     h1{font-size:clamp(44px,13vw,62px)}
+    h1.hero-title{font-size:clamp(32px,10vw,48px);white-space:normal;line-height:1.14}
+    h1.hero-title .line{display:block}
     .lede{font-size:17.5px}
     .hero-cta .btn,.contact-actions .btn,.contact-actions .copy-btn{flex:1 1 100%;white-space:normal;text-align:center;overflow-wrap:anywhere}
     section{padding-top:80px;padding-bottom:4px;scroll-margin-top:86px}
@@ -428,14 +521,15 @@
 <!-- ================= HOME VIEW ================= -->
 <div id="view-home">
   <div class="wrap hero" id="top">
+    <div class="hero-head reveal">
+      <span class="eyebrow"><i aria-hidden="true"></i>Computer Engineering Student · Aspiring Cybersecurity Professional</span>
+      <h1 class="hero-title">
+        <span class="line">From <span class="outline">search</span> systems</span>
+        <span class="line">to <em>secure</em> systems.</span>
+      </h1>
+    </div>
     <div class="hero-grid">
       <div class="reveal">
-        <span class="eyebrow"><i aria-hidden="true"></i>Computer Engineering Student · Aspiring Cybersecurity Professional</span>
-        <h1>
-          <span class="line">From <span class="outline">search</span></span>
-          <span class="line">systems to</span>
-          <span class="line"><em>secure</em> systems.</span>
-        </h1>
         <p class="lede">I am <strong>Yasi Mohammadi</strong>. I spent two years as a <strong>Senior SEO Specialist</strong> learning how production websites really behave, from crawling and indexation to architecture and content. Now I am building <strong>cybersecurity foundations in public</strong>, starting from that same ground: how systems work, before how they break.</p>
         <div class="hero-cta">
           <a class="btn btn-solid" href="#projects" data-projects>Explore Projects <span class="arr" aria-hidden="true">↗</span></a>
@@ -483,7 +577,7 @@
     </div>
   </div>
 
-  <section id="about" class="wrap" aria-labelledby="about-h">
+  <section id="about" class="wrap band band-light band-first band-after-hero" aria-labelledby="about-h">
     <div class="sec-head reveal">
       <div class="sec-num" aria-hidden="true">01</div>
       <div>
@@ -520,7 +614,7 @@
     </div>
   </section>
 
-  <section id="toolkit" class="wrap" aria-labelledby="toolkit-h">
+  <section id="toolkit" class="wrap band band-lav band-continue" aria-labelledby="toolkit-h">
     <div class="sec-head reveal">
       <div class="sec-num" aria-hidden="true">02</div>
       <div>
@@ -565,7 +659,7 @@
     <p class="direction-note reveal"><strong>Learning direction, not claimed skills:</strong> networking, Linux, and web and API security are where the study path goes next, toward authorized penetration testing. They will move into the toolkit only when project evidence exists.</p>
   </section>
 
-  <section id="work" class="wrap" aria-labelledby="work-h">
+  <section id="work" class="wrap dark-solo" aria-labelledby="work-h">
     <div class="sec-head reveal">
       <div class="sec-num" aria-hidden="true">03</div>
       <div>
@@ -622,7 +716,7 @@
     </div>
   </section>
 
-  <section id="foundation" class="wrap" aria-labelledby="foundation-h">
+  <section id="foundation" class="wrap band band-lav band-first" aria-labelledby="foundation-h">
     <div class="sec-head reveal">
       <div class="sec-num" aria-hidden="true">04</div>
       <div>
@@ -659,7 +753,7 @@
     </div>
   </section>
 
-  <section id="journey" class="wrap" aria-labelledby="journey-h">
+  <section id="journey" class="wrap band band-light band-continue" aria-labelledby="journey-h">
     <div class="sec-head reveal">
       <div class="sec-num" aria-hidden="true">05</div>
       <div>
@@ -693,7 +787,7 @@
     </div>
   </section>
 
-  <section id="contact" class="wrap" aria-labelledby="contact-h">
+  <section id="contact" class="wrap dark-solo" aria-labelledby="contact-h">
     <div class="contact-card reveal">
       <div class="contact-grid">
         <div>
@@ -776,7 +870,7 @@
     </div>
   </div>
 
-  <section id="cat-security" class="wrap" aria-labelledby="cat-security-h">
+  <section id="cat-security" class="wrap band band-light band-solo band-after-hero" aria-labelledby="cat-security-h">
     <div class="cat-head reveal">
       <div class="sec-label">01 / Security Lab</div>
       <h2 id="cat-security-h">Learning security, <em>in public</em></h2>
@@ -829,7 +923,7 @@
     </div>
   </section>
 
-  <section id="cat-data" class="wrap" aria-labelledby="cat-data-h">
+  <section id="cat-data" class="wrap dark-solo" aria-labelledby="cat-data-h">
     <div class="cat-head reveal">
       <div class="sec-label">02 / Data Systems</div>
       <h2 id="cat-data-h">Dashboards and databases, <em>as built</em></h2>
@@ -900,7 +994,7 @@
     </div>
   </section>
 
-  <section id="cat-foundation" class="wrap" aria-labelledby="cat-foundation-h">
+  <section id="cat-foundation" class="wrap band band-lav band-solo" aria-labelledby="cat-foundation-h">
     <div class="cat-head reveal">
       <div class="sec-label">03 / Professional Foundation</div>
       <h2 id="cat-foundation-h">Two years of SEO, <em>compactly</em></h2>
