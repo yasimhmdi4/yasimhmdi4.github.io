@@ -22,7 +22,8 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Person","name":"Yasi Mohammadi","url":"https://yasimohammadi.ir/","email":"mailto:yasimohammadii83@gmail.com","jobTitle":"Computer Engineering Student","alumniOf":{"@type":"CollegeOrUniversity","name":"Islamic Azad University, West Tehran"},"sameAs":["https://github.com/yasimhmdi4","https://www.linkedin.com/in/yasi-mohammadi-12462933b"]},
-{"@type":"WebSite","name":"Yasi Mohammadi","url":"https://yasimohammadi.ir/","inLanguage":"en"}
+{"@type":"WebSite","name":"Yasi Mohammadi","url":"https://yasimohammadi.ir/","inLanguage":"en"},
+{"@type":"ItemList","name":"Projects & Proof","url":"https://yasimohammadi.ir/projects/","itemListElement":[{"@type":"ListItem","position":1,"name":"Authentication Log Analyzer","url":"https://yasimohammadi.ir/projects/authentication-log-analyzer/"},{"@type":"ListItem","position":2,"name":"Smart Online Shop Assistant","url":"https://yasimohammadi.ir/projects/smart-online-shop-assistant/"},{"@type":"ListItem","position":3,"name":"Clinic Management & Medical Appointment System","url":"https://yasimohammadi.ir/projects/clinic-management-system/"},{"@type":"ListItem","position":4,"name":"Senior SEO Professional Foundation","url":"https://yasimohammadi.ir/projects/seo-professional-foundation/"}]}
 ]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -270,7 +271,7 @@
   .cat-nav a:hover{background:rgba(139,92,246,.18);border-color:rgba(196,181,253,.65)}
   .cat-head{margin-bottom:34px}
   .projects-stack{display:grid;gap:24px}
-  .project{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:28px;padding:42px;
+  .project{position:relative;overflow:hidden;scroll-margin-top:104px;border:1px solid var(--line);border-radius:28px;padding:42px;
     background:linear-gradient(170deg,var(--panel-2),var(--panel))}
   .project.first{border-color:rgba(196,181,253,.52);background:linear-gradient(170deg,var(--violet-deep),var(--panel))}
   .p-grid{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:start;position:relative}
@@ -708,7 +709,7 @@
 
 <header>
   <div class="nav">
-    <a class="brand" href="#top" data-home aria-label="yasi, home">
+    <a class="brand" href="/" data-home aria-label="yasi, home">
       <span class="mark" aria-hidden="true">y</span>
       <span class="word">yasi<i>.</i></span>
     </a>
@@ -716,11 +717,11 @@
       <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
     </button>
     <nav class="nav-links" id="site-nav" aria-label="Sections">
-      <a href="#about" data-anchor="about">About</a>
-      <a href="#toolkit" data-anchor="toolkit">Toolkit</a>
-      <a href="#work" data-anchor="work">Work</a>
-      <a href="#projects" data-projects>Projects</a>
-      <a href="#contact" data-anchor="contact">Contact</a>
+      <a href="/#about" data-anchor="about">About</a>
+      <a href="/#toolkit" data-anchor="toolkit">Toolkit</a>
+      <a href="/#work" data-anchor="work">Work</a>
+      <a href="/projects/" data-projects>Projects</a>
+      <a href="/#contact" data-anchor="contact">Contact</a>
     </nav>
     <a class="btn btn-violet" href="/resume/Yasi-Mohammadi.pdf" download>Download CV</a>
   </div>
@@ -741,7 +742,7 @@
       <div class="reveal">
         <p class="lede">I am <strong>Yasi Mohammadi</strong>. I spent two years as a <strong>Senior SEO Specialist</strong> learning how production websites really behave, from crawling and indexation to architecture and content. Now I am building <strong>cybersecurity foundations in public</strong>, starting from that same ground: how systems work, before how they break.</p>
         <div class="hero-cta">
-          <a class="btn btn-violet" href="#projects" data-projects>Explore Projects <span class="arr" aria-hidden="true">↗</span></a>
+          <a class="btn btn-violet" href="/projects/" data-projects>Explore Projects <span class="arr" aria-hidden="true">↗</span></a>
           <a class="btn btn-ghost" href="/resume/Yasi-Mohammadi.pdf" download>Download CV</a>
         </div>
         <div class="hero-social">
@@ -875,7 +876,7 @@
       </div>
     </div>
     <div class="work-grid">
-      <a class="work-card first reveal" href="#projects" data-projects data-target="proj-log">
+      <a class="work-card first reveal" href="/projects/authentication-log-analyzer/" data-projects data-project="authentication-log-analyzer">
         <div class="p-top"><span class="p-num"><b>01</b> / Security Lab</span><span class="p-kind">Learning project · Public repo</span></div>
         <h3>Authentication Log Analyzer</h3>
         <p>A Python analyzer over <strong>500 synthetic login events</strong> that flags repeated failures, suspicious user and IP pairs, and successful logins after repeated failures, with a critical alert example after <strong>35 failed attempts</strong> from one IP.</p>
@@ -884,7 +885,7 @@
           <span class="see">See proof ↗</span>
         </div></div>
       </a>
-      <a class="work-card reveal" href="#projects" data-projects data-target="proj-shop">
+      <a class="work-card reveal" href="/projects/smart-online-shop-assistant/" data-projects data-project="smart-online-shop-assistant">
         <div class="p-top"><span class="p-num"><b>02</b> / Data Systems</span><span class="p-kind plain">Power BI · Python</span></div>
         <h3>Smart Online Shop Assistant</h3>
         <p>A decision-support system with <strong>four Power BI pages</strong>, dynamic DAX measures, a daily action plan, anomaly investigation, and <strong>ParsBERT triage</strong> of Persian customer complaints.</p>
@@ -893,7 +894,7 @@
           <span class="see">See proof ↗</span>
         </div></div>
       </a>
-      <a class="work-card reveal" href="#projects" data-projects data-target="proj-clinic">
+      <a class="work-card reveal" href="/projects/clinic-management-system/" data-projects data-project="clinic-management-system">
         <div class="p-top"><span class="p-num"><b>03</b> / Data Systems</span><span class="p-kind plain">SQL Server · T-SQL</span></div>
         <h3>Clinic Management &amp; Medical Appointment System</h3>
         <p>A relational system across <strong>12 tables</strong> with triggers, views, indexes and stored procedures, verified through executed workflows and error tests.</p>
@@ -902,7 +903,7 @@
           <span class="see">See proof ↗</span>
         </div></div>
       </a>
-      <a class="work-card reveal" href="#projects" data-projects data-target="proj-seo">
+      <a class="work-card reveal" href="/projects/seo-professional-foundation/" data-projects data-project="seo-professional-foundation">
         <div class="p-top"><span class="p-num"><b>04</b> / Professional Foundation</span><span class="p-kind rose">Senior SEO · 2024 to 2026</span></div>
         <h3>Senior SEO Professional Foundation</h3>
         <p>Two years of full SEO at Mizban Center, shown compactly with <strong>dated Search Console screenshots</strong> and the client list. The foundation the security direction stands on.</p>
@@ -913,7 +914,7 @@
       </a>
     </div>
     <div class="work-more reveal">
-      <a class="btn btn-ghost" href="#projects" data-projects>View all projects &amp; proof <span class="arr" aria-hidden="true">↗</span></a>
+      <a class="btn btn-ghost" href="/projects/" data-projects>View all projects &amp; proof <span class="arr" aria-hidden="true">↗</span></a>
     </div>
   </section>
 
@@ -1023,9 +1024,9 @@
         <h1>Projects &amp; <em>Proof</em></h1>
         <p class="lede">Every project here carries its evidence: a public repository, a real dashboard, a real schema, or a dated Search Console screenshot. Learning projects say so. Sample data says so. Nothing is dressed up as more than it is.</p>
         <nav class="cat-nav" aria-label="Project categories">
-          <a href="#cat-security" data-cat="cat-security">01 · Security Lab</a>
-          <a href="#cat-data" data-cat="cat-data">02 · Data Systems</a>
-          <a href="#cat-foundation" data-cat="cat-foundation">03 · Professional Foundation</a>
+          <a href="/projects/authentication-log-analyzer/">01 · Security Lab</a>
+          <a href="/projects/smart-online-shop-assistant/">02 · Data Systems</a>
+          <a href="/projects/seo-professional-foundation/">03 · Professional Foundation</a>
         </nav>
       </div>
       <aside class="proof-index reveal in" aria-label="Proof index: what evidence each section carries">
@@ -1035,7 +1036,7 @@
           <p>The standard is simple: <strong>show the artifact, state its limits.</strong> This is what backs each section below.</p>
         </div>
         <div class="proof-rows">
-          <a class="proof-row" href="#cat-security" data-cat="cat-security">
+          <a class="proof-row" href="/projects/authentication-log-analyzer/">
             <span class="n" aria-hidden="true">01</span>
             <span class="body">
               <span class="name">Security Lab</span>
@@ -1043,7 +1044,7 @@
             </span>
             <span class="count">1 public repo</span>
           </a>
-          <a class="proof-row" href="#cat-data" data-cat="cat-data">
+          <a class="proof-row" href="/projects/smart-online-shop-assistant/">
             <span class="n" aria-hidden="true">02</span>
             <span class="body">
               <span class="name">Data Systems</span>
@@ -1051,7 +1052,7 @@
             </span>
             <span class="count">4 artifacts</span>
           </a>
-          <a class="proof-row" href="#cat-foundation" data-cat="cat-foundation">
+          <a class="proof-row" href="/projects/seo-professional-foundation/">
             <span class="n" aria-hidden="true">03</span>
             <span class="body">
               <span class="name">Professional Foundation</span>
@@ -1072,7 +1073,7 @@
       <p class="sec-sub">Beginner work, honestly labeled, with code anyone can open and check.</p>
     </div>
     <div class="projects-stack">
-      <article class="project first reveal" id="proj-log">
+      <article class="project first reveal" id="proj-log" tabindex="-1" data-project-slug="authentication-log-analyzer">
         <div class="p-grid">
           <div class="p-visual">
             <div class="logpanel" role="img" aria-label="Terminal panel showing synthetic authentication log lines and a critical alert raised after 35 failed login attempts from the same IP address">
@@ -1125,7 +1126,7 @@
       <p class="sec-sub">Real artifacts from the projects, with their limits stated next to them.</p>
     </div>
     <div class="projects-stack">
-      <article class="project reveal" id="proj-shop">
+      <article class="project reveal" id="proj-shop" tabindex="-1" data-project-slug="smart-online-shop-assistant">
         <div class="p-grid">
           <div class="p-visual">
             <div class="evidence-gallery">
@@ -1156,7 +1157,7 @@
         </div>
       </article>
 
-      <article class="project reveal" id="proj-clinic">
+      <article class="project reveal" id="proj-clinic" tabindex="-1" data-project-slug="clinic-management-system">
         <div class="p-grid flip">
           <div class="p-visual">
             <div class="evidence-gallery">
@@ -1196,7 +1197,7 @@
       <p class="sec-sub">The professional base, shown with dated screenshots and exact values. No percentages beyond what the evidence states.</p>
     </div>
     <div class="projects-stack">
-      <article class="project reveal" id="proj-seo">
+      <article class="project reveal" id="proj-seo" tabindex="-1" data-project-slug="seo-professional-foundation">
         <div class="p-grid">
           <div class="p-visual seo-figs">
             <figure class="zoomable">
@@ -1244,7 +1245,7 @@
     </div>
 
     <div class="work-more reveal">
-      <a class="btn btn-ghost" href="#top" data-home>Back to home</a>
+      <a class="btn btn-ghost" href="/" data-home>Back to home</a>
       <a class="btn btn-violet" href="https://github.com/yasimhmdi4" target="_blank" rel="noopener">GitHub profile <span class="arr" aria-hidden="true">↗</span></a>
     </div>
   </section>
@@ -1253,16 +1254,16 @@
 
 <footer>
   <div class="wrap foot">
-    <a class="brand" href="#top" data-home>
+    <a class="brand" href="/" data-home>
       <span class="mark" aria-hidden="true">y</span>
       <span>© 2026 Yasi Mohammadi · Search, Data &amp; Security</span>
     </a>
     <nav aria-label="Footer">
-      <a href="#about" data-anchor="about">About</a>
-      <a href="#toolkit" data-anchor="toolkit">Toolkit</a>
-      <a href="#work" data-anchor="work">Work</a>
-      <a href="#projects" data-projects>Projects</a>
-      <a href="#contact" data-anchor="contact">Contact</a>
+      <a href="/#about" data-anchor="about">About</a>
+      <a href="/#toolkit" data-anchor="toolkit">Toolkit</a>
+      <a href="/#work" data-anchor="work">Work</a>
+      <a href="/projects/" data-projects>Projects</a>
+      <a href="/#contact" data-anchor="contact">Contact</a>
     </nav>
   </div>
 </footer>
@@ -1272,17 +1273,75 @@
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var homeView = document.getElementById('view-home');
   var projectsView = document.getElementById('view-projects');
-  var onProjectsPath = /\/projects\/?$/.test(window.location.pathname);
 
-  // When this file is served at /projects/, assets live one level up.
-  if (onProjectsPath) {
-    document.querySelectorAll('img[data-asset]').forEach(function (img) {
-      img.src = '../assets/' + img.getAttribute('data-asset');
-    });
-    document.querySelectorAll('a[data-asset-link]').forEach(function (a) {
-      a.href = '../assets/' + a.getAttribute('data-asset-link');
-    });
+  // Clean-URL routing. This same file is published at /, /projects/ and
+  // /projects/<slug>/, so the pathname decides which view renders:
+  //   /                                        home
+  //   /projects/                               projects index
+  //   /projects/authentication-log-analyzer/   projects, focused on that project
+  //   /projects/smart-online-shop-assistant/   projects, focused on that project
+  //   /projects/clinic-management-system/      projects, focused on that project
+  //   /projects/seo-professional-foundation/   projects, focused on that project
+  // Hashes are only for same-page home sections (/#about and friends).
+  var SITE = 'https://yasimohammadi.ir';
+  var PROJECTS = {
+    'authentication-log-analyzer': {
+      target: 'proj-log',
+      title: 'Authentication Log Analyzer \u00b7 Yasi Mohammadi',
+      description: 'A Python authentication log analyzer over 500 synthetic login events, detecting repeated failures, suspicious user and IP pairs, and critical alerts. Learning project, public on GitHub.'
+    },
+    'smart-online-shop-assistant': {
+      target: 'proj-shop',
+      title: 'Smart Online Shop Assistant \u00b7 Yasi Mohammadi',
+      description: 'A Power BI and Python decision-support system for an online shop: four dashboard pages, dynamic DAX measures, a daily action plan, and ParsBERT triage of Persian customer complaints.'
+    },
+    'clinic-management-system': {
+      target: 'proj-clinic',
+      title: 'Clinic Management & Medical Appointment System \u00b7 Yasi Mohammadi',
+      description: 'A clinic management and medical appointment system in SQL Server T-SQL across 12 tables, with triggers, views, indexes and stored procedures verified through executed workflows.'
+    },
+    'seo-professional-foundation': {
+      target: 'proj-seo',
+      title: 'Senior SEO Professional Foundation \u00b7 Yasi Mohammadi',
+      description: 'Two years of full SEO at Mizban Center across technical, content and strategy, shown with dated Search Console screenshots and exact values.'
+    }
+  };
+  // Old in-page targets, so legacy #projects / #proj-* / #cat-* links
+  // still land on the matching clean URL.
+  var LEGACY_TARGETS = {
+    'proj-log': 'authentication-log-analyzer',
+    'cat-security': 'authentication-log-analyzer',
+    'proj-shop': 'smart-online-shop-assistant',
+    'cat-data': 'smart-online-shop-assistant',
+    'proj-clinic': 'clinic-management-system',
+    'proj-seo': 'seo-professional-foundation',
+    'cat-foundation': 'seo-professional-foundation'
+  };
+
+  function routeFromPath(pathname) {
+    var m = pathname.match(/\/projects(?:\/([^\/]+))?\/?$/);
+    if (!m) { return { view: 'home' }; }
+    if (m[1] && PROJECTS[m[1]]) { return { view: 'projects', slug: m[1] }; }
+    return { view: 'projects' };
   }
+
+  // Pin assets to the site root this file was loaded from, as absolute
+  // paths. Relative asset URLs would re-resolve against the pushed
+  // /projects/<slug>/ path after in-page navigation and break lazy
+  // images; from /projects/ or /projects/<slug>/ the root is one or
+  // two levels up.
+  var initialRoute = routeFromPath(window.location.pathname);
+  var assetRoot = window.location.pathname
+    .replace(/\/projects(?:\/[^\/]+)?\/?$/, '/');
+  if (initialRoute.view === 'home') {
+    assetRoot = window.location.pathname.replace(/[^\/]*$/, '');
+  }
+  document.querySelectorAll('img[data-asset]').forEach(function (img) {
+    img.src = assetRoot + 'assets/' + img.getAttribute('data-asset');
+  });
+  document.querySelectorAll('a[data-asset-link]').forEach(function (a) {
+    a.href = assetRoot + 'assets/' + a.getAttribute('data-asset-link');
+  });
 
   // Mobile menu.
   var navBar = document.querySelector('.nav');
@@ -1310,16 +1369,42 @@
     if (window.innerWidth > 900) { closeMenu(); }
   });
 
-  function setTitle(view) {
-    document.title = view === 'projects'
-      ? 'Projects & Proof · Yasi Mohammadi'
-      : 'Yasi Mohammadi · From Search Systems to Secure Systems';
+  function setMeta(route) {
+    var title, description, canonical;
+    if (route.slug) {
+      title = PROJECTS[route.slug].title;
+      description = PROJECTS[route.slug].description;
+      canonical = SITE + '/projects/' + route.slug + '/';
+    } else if (route.view === 'projects') {
+      title = 'Projects & Proof \u00b7 Yasi Mohammadi';
+      description = 'Projects by Yasi Mohammadi shown with real evidence: a public security lab repository, Power BI dashboards, a SQL Server clinic system, and dated Search Console screenshots.';
+      canonical = SITE + '/projects/';
+    } else {
+      title = 'Yasi Mohammadi \u00b7 From Search Systems to Secure Systems';
+      description = 'Yasi Mohammadi: Computer Engineering student and former Senior SEO Specialist, now learning cybersecurity in public. Security lab, data systems, and a professional SEO foundation, shown with real evidence.';
+      canonical = SITE + '/';
+    }
+    document.title = title;
+    var link = document.querySelector('link[rel="canonical"]');
+    if (link) { link.setAttribute('href', canonical); }
+    var fields = [
+      ['meta[name="description"]', description],
+      ['meta[property="og:title"]', title],
+      ['meta[property="og:description"]', description],
+      ['meta[property="og:url"]', canonical],
+      ['meta[name="twitter:title"]', title],
+      ['meta[name="twitter:description"]', description]
+    ];
+    fields.forEach(function (f) {
+      var el = document.querySelector(f[0]);
+      if (el) { el.setAttribute('content', f[1]); }
+    });
   }
-  function showView(view, targetId) {
+
+  function showView(view, targetId, behavior, focusTarget) {
     var isProjects = view === 'projects';
     projectsView.hidden = !isProjects;
     homeView.hidden = isProjects;
-    setTitle(view);
     document.querySelectorAll('.nav-links a').forEach(function (a) {
       a.classList.toggle('active', isProjects && a.hasAttribute('data-projects'));
     });
@@ -1327,61 +1412,84 @@
       revealAll();
       if (targetId) {
         var el = document.getElementById(targetId);
-        if (el) { el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); return; }
+        if (el) {
+          el.scrollIntoView({ behavior: behavior === 'smooth' ? 'smooth' : 'instant', block: 'start' });
+          if (focusTarget) {
+            try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
+          }
+          return;
+        }
       }
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      window.scrollTo({ top: 0, behavior: 'instant' });
     });
-  }
-  function pushHash(hash) {
-    try { history.pushState(null, '', hash); } catch (e) { /* hash routing unavailable in this frame */ }
   }
 
-  document.querySelectorAll('[data-projects]').forEach(function (a) {
+  function renderRoute(route, hash, behavior) {
+    setMeta(route);
+    if (route.view === 'projects') {
+      var project = route.slug ? PROJECTS[route.slug] : null;
+      showView('projects', project ? project.target : null, behavior, !!project);
+      return;
+    }
+    var id = hash ? hash.replace('#', '') : null;
+    if (id === 'top') { id = null; }
+    var el = id ? document.getElementById(id) : null;
+    if (!el || !homeView.contains(el)) { id = null; }
+    showView('home', id, behavior, false);
+  }
+
+  // Internal clean-URL links render in place and push the real path, so
+  // the address bar always shows the shareable URL. Modified clicks and
+  // new-tab clicks keep the browser default and load that path directly.
+  document.querySelectorAll('a[href="/"], a[href^="/#"], a[href^="/projects/"]').forEach(function (a) {
     a.addEventListener('click', function (ev) {
+      if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey ||
+          ev.shiftKey || ev.altKey || a.target === '_blank') { return; }
       ev.preventDefault();
-      showView('projects', a.getAttribute('data-target') || null);
-      if (!onProjectsPath) { pushHash('#projects'); }
+      var href = a.getAttribute('href');
+      var hashIndex = href.indexOf('#');
+      var pathname = hashIndex >= 0 ? href.slice(0, hashIndex) : href;
+      var hash = hashIndex >= 0 ? href.slice(hashIndex) : '';
+      var current = routeFromPath(window.location.pathname);
+      var samePageAnchor = current.view === 'home' && pathname === '/' &&
+        hash && hash !== '#top';
+      try { history.pushState(null, '', pathname + hash); } catch (e) { /* path push unavailable in this frame */ }
+      renderRoute(routeFromPath(pathname), hash,
+        samePageAnchor && !reduced ? 'smooth' : 'auto');
     });
   });
-  document.querySelectorAll('[data-home]').forEach(function (a) {
-    if (onProjectsPath) { a.setAttribute('href', '../'); return; }
-    a.addEventListener('click', function (ev) {
-      ev.preventDefault();
-      showView('home', null);
-      pushHash('#top');
-    });
-  });
-  document.querySelectorAll('[data-anchor]').forEach(function (a) {
-    var id = a.getAttribute('data-anchor');
-    if (onProjectsPath) { a.setAttribute('href', '../#' + id); return; }
-    a.addEventListener('click', function (ev) {
-      ev.preventDefault();
-      showView('home', id);
-      pushHash('#' + id);
-    });
-  });
-  document.querySelectorAll('[data-cat]').forEach(function (a) {
-    a.addEventListener('click', function (ev) {
-      ev.preventDefault();
-      var el = document.getElementById(a.getAttribute('data-cat'));
-      if (el) { el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); }
-    });
-  });
+
+  function resolveLocation(replaceLegacy) {
+    var route = routeFromPath(window.location.pathname);
+    var hash = window.location.hash;
+    if (route.view === 'home' && hash) {
+      var h = hash.replace('#', '');
+      if (h === 'projects') {
+        route = { view: 'projects' };
+        hash = '';
+        if (replaceLegacy) {
+          try { history.replaceState(null, '', '/projects/'); } catch (e) { /* keep hash */ }
+        }
+      } else if (LEGACY_TARGETS[h]) {
+        route = { view: 'projects', slug: LEGACY_TARGETS[h] };
+        hash = '';
+        if (replaceLegacy) {
+          try { history.replaceState(null, '', '/projects/' + route.slug + '/'); } catch (e) { /* keep hash */ }
+        }
+      }
+    }
+    return { route: route, hash: hash };
+  }
+
   window.addEventListener('popstate', function () {
-    if (onProjectsPath) { showView('projects', null); return; }
-    var h = window.location.hash.replace('#', '');
-    if (h === 'projects') { showView('projects', null); }
-    else if (h && document.getElementById(h) && homeView.contains(document.getElementById(h))) { showView('home', h); }
-    else { showView('home', null); }
+    var r = resolveLocation(false);
+    renderRoute(r.route, r.hash, 'auto');
   });
 
-  // Initial route: /projects path, #projects hash, or a home anchor.
+  // Initial route from the pathname (legacy project hashes upgraded above).
   (function initRoute() {
-    if (onProjectsPath) { showView('projects', null); return; }
-    var h = window.location.hash.replace('#', '');
-    if (h === 'projects') { showView('projects', null); }
-    else if (h && h !== 'top' && document.getElementById(h)) { showView('home', h); }
-    else { showView('home', null); }
+    var r = resolveLocation(true);
+    renderRoute(r.route, r.hash, 'auto');
   })();
 
   // Scroll progress.
