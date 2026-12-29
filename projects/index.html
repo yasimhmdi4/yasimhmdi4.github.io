@@ -463,6 +463,45 @@
   a.proof-row:active{background:rgba(139,92,246,.18)}
   .evidence-link:active img{opacity:.88}
   .evidence-link img{transition:opacity .15s}
+  /* Touch press = the desktop hover + active state, nothing extra.
+     JS adds .is-pressed on pointerdown/touchstart (mobile has no hover,
+     and iOS :active alone is too brief to see), then releases it.
+     Every value below mirrors an existing :hover or :active rule. */
+  .btn.is-pressed{transform:translateY(1px) scale(.97)}
+  .btn.is-pressed .arr{transform:translate(2px,-2px)}
+  .btn-violet.is-pressed{background:#9d71f7}
+  .btn-solid.is-pressed{background:#fff}
+  .btn-ghost.is-pressed{border-color:rgba(196,181,253,.55);color:var(--lilac)}
+  .band .btn-ghost.is-pressed{border-color:rgba(109,40,217,.55);color:var(--lilac)}
+  .copy-btn.is-pressed{transform:translateY(1px) scale(.97);border-color:rgba(196,181,253,.55);color:var(--lilac)}
+  .chip.is-pressed{transform:scale(.94);border-color:rgba(196,181,253,.6);color:var(--lilac)}
+  .chip.hot.is-pressed{border-color:rgba(232,195,126,.8);color:#f4ddab}
+  .chip.rose.is-pressed{border-color:rgba(233,168,201,.4);color:var(--rose)}
+  .chip.amber.is-pressed{border-color:rgba(232,195,126,.42);color:var(--amber)}
+  .band .chip.is-pressed{border-color:rgba(109,40,217,.55);color:var(--lilac)}
+  .band .chip.hot.is-pressed{border-color:rgba(166,111,24,.75);color:#6f4708}
+  .band .chip.rose.is-pressed{border-color:rgba(190,24,93,.6);color:#831843}
+  .nav-links a.is-pressed{transform:scale(.96);color:var(--ink);background:rgba(196,181,253,.08)}
+  .cat-nav a.is-pressed{transform:scale(.96);background:rgba(139,92,246,.18);border-color:rgba(196,181,253,.65)}
+  .foot nav a.is-pressed{transform:scale(.96);color:var(--lilac)}
+  .menu-btn.is-pressed{transform:scale(.92)}
+  .layer.is-pressed,.step.is-pressed{transform:translateY(0) scale(.985);border-color:rgba(196,181,253,.48)}
+  .band .layer.is-pressed,.band .step.is-pressed{border-color:rgba(109,40,217,.65);box-shadow:0 10px 26px rgba(76,45,140,.16)}
+  .work-card.is-pressed{transform:translateY(0) scale(.985);border-color:rgba(196,181,253,.5)}
+  #work .work-card.is-pressed{border-color:rgba(232,195,126,.65);box-shadow:0 10px 26px rgba(0,0,0,.45)}
+  .foundation.is-pressed,.research-card.is-pressed,.project.is-pressed,.proof-index.is-pressed{transform:scale(.995)}
+  .idcard.is-pressed{transform:scale(.99);border-color:rgba(196,181,253,.45)}
+  .contact-link.is-pressed{transform:scale(.985)}
+  a.contact-link.is-pressed{border-color:rgba(232,195,126,.55)}
+  a.proof-row.is-pressed{background:rgba(139,92,246,.18)}
+  .evidence-link.is-pressed img{opacity:.88}
+  .p-link.is-pressed{text-decoration:underline;text-underline-offset:4px}
+  @media (prefers-reduced-motion:reduce){
+    .btn.is-pressed,.copy-btn.is-pressed,.chip.is-pressed,.nav-links a.is-pressed,
+    .cat-nav a.is-pressed,.foot nav a.is-pressed,.menu-btn.is-pressed,.layer.is-pressed,
+    .step.is-pressed,.work-card.is-pressed,.foundation.is-pressed,.research-card.is-pressed,
+    .project.is-pressed,.proof-index.is-pressed,.idcard.is-pressed,.contact-link.is-pressed{transform:none}
+  }
   a:focus-visible,.btn:focus-visible,.copy-btn:focus-visible,.menu-btn:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
   .band a:focus-visible,.band .btn:focus-visible{outline-color:#8a5a12}
   .js .reveal{opacity:1;transform:translateY(14px);transition:opacity .65s ease,transform .65s cubic-bezier(.22,.61,.36,1)}
@@ -1385,6 +1424,98 @@
     });
   }
   revealAll();
+
+  // Touch press feedback: mirror the desktop hover/active state while
+  // the finger is down, then release. Mobile has no hover and iOS
+  // :active flashes too briefly, so .is-pressed is held for at least
+  // 180ms. Nested matches all press together, as hover does on desktop
+  // (a chip inside a card presses both).
+  (function pressFeedback() {
+    var SELECTOR = 'a[href], button, .chip, .layer, .step, .foundation, ' +
+      '.research-card, .project, .proof-index, .idcard';
+    var active = {};       // pointer/touch id -> { els, since }
+    var lastTouch = null;  // { els, at } for clearing sticky :hover
+
+    function pressables(target) {
+      var els = [];
+      var node = target;
+      while (node && node !== document.body) {
+        if (node.matches && node.matches(SELECTOR) &&
+            !node.classList.contains('skip')) { els.push(node); }
+        node = node.parentElement;
+      }
+      return els;
+    }
+    function press(id, target) {
+      var els = pressables(target);
+      if (!els.length) { return; }
+      els.forEach(function (el) { el.classList.add('is-pressed'); });
+      active[id] = { els: els, since: Date.now() };
+    }
+    function release(id, isTouch) {
+      var entry = active[id];
+      if (!entry) { return; }
+      delete active[id];
+      if (isTouch) { lastTouch = { els: entry.els, at: Date.now() }; }
+      var wait = Math.max(0, 180 - (Date.now() - entry.since));
+      setTimeout(function () {
+        entry.els.forEach(function (el) { el.classList.remove('is-pressed'); });
+      }, wait);
+    }
+    function releaseAll() {
+      Object.keys(active).forEach(function (id) { release(id, false); });
+    }
+
+    if (window.PointerEvent) {
+      document.addEventListener('pointerdown', function (ev) {
+        if (ev.button > 0) { return; }
+        press(ev.pointerId, ev.target);
+      }, { passive: true });
+      document.addEventListener('pointerup', function (ev) {
+        release(ev.pointerId, ev.pointerType !== 'mouse');
+      }, { passive: true });
+      document.addEventListener('pointercancel', function (ev) {
+        release(ev.pointerId, ev.pointerType !== 'mouse');
+      }, { passive: true });
+      document.addEventListener('pointerout', function (ev) {
+        var entry = active[ev.pointerId];
+        if (!entry) { return; }
+        var inside = entry.els.some(function (el) {
+          return ev.relatedTarget && el.contains(ev.relatedTarget);
+        });
+        if (!inside && ev.target === entry.els[0]) {
+          release(ev.pointerId, ev.pointerType !== 'mouse');
+        }
+      }, { passive: true });
+    } else {
+      document.addEventListener('touchstart', function (ev) {
+        var t = ev.changedTouches[0];
+        if (t) { press(t.identifier, ev.target); }
+      }, { passive: true });
+      ['touchend', 'touchcancel'].forEach(function (type) {
+        document.addEventListener(type, function (ev) {
+          var t = ev.changedTouches[0];
+          if (t) { release(t.identifier, true); }
+        }, { passive: true });
+      });
+    }
+    document.addEventListener('contextmenu', releaseAll);
+    window.addEventListener('blur', releaseAll);
+
+    // iOS keeps :hover stuck on the tapped element; briefly dropping
+    // pointer events after the click lets the state fully release.
+    document.addEventListener('click', function () {
+      if (!lastTouch || Date.now() - lastTouch.at > 600) { return; }
+      var els = lastTouch.els;
+      lastTouch = null;
+      setTimeout(function () {
+        els.forEach(function (el) { el.style.pointerEvents = 'none'; });
+        setTimeout(function () {
+          els.forEach(function (el) { el.style.pointerEvents = ''; });
+        }, 80);
+      }, 0);
+    }, true);
+  })();
 
   // Copy email.
   var copyBtn = document.getElementById('copyEmail');
