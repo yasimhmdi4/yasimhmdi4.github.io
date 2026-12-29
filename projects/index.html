@@ -54,11 +54,8 @@
   .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
   .skip{position:fixed;left:3px;top:3px;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;background:var(--lilac);color:#1b0f38;padding:0;z-index:999;font-weight:600}
   .skip:focus{width:auto;height:auto;clip-path:none;padding:10px 18px;border-radius:12px}
-  .backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
-    radial-gradient(rgba(196,181,253,.055) 1px,transparent 1.4px),
-    var(--bg);
-    background-size:28px 28px,auto}
-  .progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--violet),var(--lilac));z-index:100}
+  .backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--bg)}
+  .progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--violet),var(--amber));z-index:100}
   [hidden]{display:none !important}
 
   header{position:sticky;top:16px;z-index:50;padding:0 18px}
@@ -89,7 +86,19 @@
   .nav .btn{padding:10px 20px;min-height:42px}
   .menu-btn{display:none}
 
-  .hero{padding-top:54px;padding-bottom:84px;position:relative}
+  /* Rich deep-purple gradient spread over the whole hero (and up behind
+     the header): glows sit high, the tone settles back to the base dark
+     well before the bottom edge, so the move into About is one clean,
+     intentional edge with no faded band, strip or pale wash. */
+  .hero{padding-top:54px;padding-bottom:84px;position:relative;isolation:isolate}
+  .hero::before{content:"";position:absolute;top:-220px;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);
+    z-index:-1;pointer-events:none;background:
+    radial-gradient(rgba(196,181,253,.05) 1px,transparent 1.4px),
+    radial-gradient(920px 540px at 86% -6%,rgba(139,92,246,.40),transparent 66%),
+    radial-gradient(720px 500px at 6% 14%,rgba(109,40,217,.28),transparent 66%),
+    radial-gradient(640px 420px at 58% 34%,rgba(76,45,140,.20),transparent 70%),
+    linear-gradient(180deg,#1e0e3d 0%,#14092b 36%,#0c0718 66%,#0a0614 84%,#0a0614 100%);
+    background-size:28px 28px,auto,auto,auto,auto}
   .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:60px;align-items:stretch;margin-top:40px}
   .hero-grid>div:first-child{display:flex;flex-direction:column;justify-content:center}
   .hero-grid .lede{margin-top:0}
@@ -360,8 +369,18 @@
   .proof-row .count{color:#ecc987;border-color:rgba(232,195,126,.45);background:rgba(217,164,65,.10)}
   a.contact-link:hover{border-color:rgba(232,195,126,.55)}
   footer{margin-top:0}
-  /* Dark sections between light bands: stronger card contrast */
-  .dark-solo{padding-top:92px;padding-bottom:92px}
+  /* Dark sections between light bands: stronger card contrast.
+     The gradient lives across the full section height and returns to the
+     base dark at both edges, so no band or pale wash forms at a boundary. */
+  .dark-solo{padding-top:92px;padding-bottom:92px;position:relative;isolation:isolate}
+  .dark-solo::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);
+    z-index:-1;pointer-events:none;background:
+    radial-gradient(rgba(196,181,253,.045) 1px,transparent 1.4px),
+    radial-gradient(840px 440px at 88% 10%,rgba(139,92,246,.30),transparent 66%),
+    radial-gradient(700px 460px at 4% 76%,rgba(109,40,217,.20),transparent 68%),
+    linear-gradient(180deg,#0a0614 0%,#150a2e 20%,#1a0d38 46%,#110826 74%,#0a0614 100%);
+    background-size:28px 28px,auto,auto,auto}
+  #view-home,#view-projects,footer{background:var(--bg)}
   #work .work-card,#cat-data .project{background:linear-gradient(170deg,#211240,#140b28);
     border-color:rgba(196,181,253,.30);box-shadow:0 24px 50px rgba(0,0,0,.38)}
   #work .work-card.first,#cat-data .project.first{background:linear-gradient(170deg,#381c6b,#170d30);
@@ -373,13 +392,20 @@
     --panel:#faf6ff; --panel-2:#faf6ff; --lilac:#6d28d9; --rose:#a12c64}
   .band::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);
     z-index:-1}
-  .band-light::before{background:#ede5f9}
-  .band-lav::before{background:#e3d6f4}
+  /* Light bands: a soft lavender gradient across the whole section,
+     starting and ending on the base tone so adjoining edges stay clean. */
+  .band-light::before{background:
+    radial-gradient(820px 420px at 92% 6%,rgba(167,139,250,.16),transparent 66%),
+    linear-gradient(180deg,#ede5f9 0%,#f3edfb 38%,#e9def7 74%,#ede5f9 100%)}
+  .band-lav::before{background:
+    radial-gradient(820px 420px at 8% 8%,rgba(167,139,250,.18),transparent 66%),
+    linear-gradient(180deg,#e3d6f4 0%,#eadff8 38%,#dfcff2 74%,#e3d6f4 100%)}
   .band-first{padding-top:92px;padding-bottom:24px}
   .band-continue{padding-top:68px;padding-bottom:92px}
   .band-solo{padding-top:92px;padding-bottom:92px}
-  /* Section boundaries are clean direct edges: no gradient transition
-     bands and no divider lines between sections. */
+  /* Section boundaries are clean direct edges: gradients run across each
+     whole section and settle at the edge, never as a transition band,
+     strip, divider line or pale wash between sections. */
   .band .sec-num{-webkit-text-stroke-color:rgba(109,40,217,.45)}
   .band .sec-sub,.band .about-body p,.band .layer p,.band .foundation p,
   .band .step p,.band .project p,.band .research-card p{color:var(--ink-2)}
