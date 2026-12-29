@@ -90,9 +90,9 @@
   .nav .btn{padding:10px 20px;min-height:42px}
   .menu-btn{display:none}
 
-  .hero{padding-top:54px;padding-bottom:26px;position:relative}
+  .hero{padding-top:54px;padding-bottom:8px;position:relative}
   .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:60px;align-items:stretch;margin-top:40px}
-  .hero-grid>div:first-child{display:flex;flex-direction:column;justify-content:space-between}
+  .hero-grid>div:first-child{display:flex;flex-direction:column;justify-content:center}
   .hero-grid .lede{margin-top:0}
   h1.hero-title{font-size:clamp(40px,5.35vw,70px);line-height:1.08;white-space:nowrap}
   h1.hero-title .line{display:inline}
@@ -108,16 +108,16 @@
   h1 .outline{color:transparent;-webkit-text-stroke:1.5px rgba(241,236,255,.72)}
   .lede{margin:0;font-size:20px;line-height:1.78;color:var(--ink-2);max-width:35em}
   .lede strong{color:var(--ink);font-weight:600}
-  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;margin-bottom:8px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;margin-bottom:0}
   .hero-cta .btn{padding:15px 27px}
-  .hero-social{display:flex;flex-wrap:wrap;gap:2px 22px;margin-bottom:22px}
+  .hero-social{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:16px;margin-bottom:14px}
   .hero-social a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 4px;
     color:var(--ink-2);font-size:14.5px;font-weight:600;text-decoration:none;transition:color .18s}
   .hero-social svg{width:17px;height:17px;fill:currentColor;flex:none}
   .hero-social .arr{font-size:13px;transition:transform .18s}
   .hero-social a:hover{color:var(--lilac)}
   .hero-social a:hover .arr{transform:translate(2px,-2px)}
-  .hero-meta{margin-top:0;padding-top:22px;border-top:1px solid var(--line-soft);display:flex;flex-wrap:wrap;gap:9px 24px;color:var(--ink-3);font-size:14.5px;font-family:var(--mono)}
+  .hero-meta{margin-top:0;padding-top:18px;border-top:1px solid var(--line-soft);display:flex;flex-wrap:wrap;gap:9px 24px;color:var(--ink-3);font-size:14.5px;font-family:var(--mono)}
   .hero-meta span{display:inline-flex;align-items:center;gap:9px}
   .hero-meta i{width:5px;height:5px;border-radius:50%;background:var(--violet);flex:none}
 
@@ -382,17 +382,13 @@
   .band-continue{padding-top:68px;padding-bottom:92px}
   .band-solo{padding-top:92px;padding-bottom:92px}
   .band-after-hero{margin-top:118px}
-  /* Soft bridges so dark and light never collide in a hard line */
-  .band-after-hero::after,#foundation::after,#cat-foundation::after{content:"";position:absolute;
-    left:calc(50% - 50vw);right:calc(50% - 50vw);z-index:-1;pointer-events:none}
-  .band-after-hero::after{top:-118px;height:118px;
+  /* One soft bridge only: dark hero into the first light band.
+     Every later section boundary is a clean edge; the light bands are
+     warm lavender, never absolute white, so the edge stays gentle. */
+  .band-after-hero::after{content:"";position:absolute;
+    left:calc(50% - 50vw);right:calc(50% - 50vw);z-index:-1;pointer-events:none;
+    top:-118px;height:118px;
     background:linear-gradient(180deg,rgba(16,9,32,0) 0%,rgba(74,52,128,.38) 46%,rgba(160,138,205,.72) 78%,#f1eafb 100%)}
-  #foundation::after,#cat-foundation::after{top:-84px;height:84px;
-    background:linear-gradient(180deg,rgba(16,9,32,0) 0%,rgba(96,72,150,.45) 52%,#e6dbf6 100%)}
-  .dark-solo{position:relative}
-  .dark-solo::before{content:"";position:absolute;left:calc(50% - 50vw);right:calc(50% - 50vw);
-    top:-84px;height:84px;pointer-events:none;
-    background:linear-gradient(180deg,rgba(20,11,40,0) 0%,rgba(38,24,74,.5) 52%,#100826 100%)}
   .band .sec-num{-webkit-text-stroke-color:rgba(109,40,217,.45)}
   .band .sec-sub,.band .about-body p,.band .layer p,.band .foundation p,
   .band .step p,.band .project p,.band .research-card p{color:var(--ink-2)}
@@ -447,7 +443,6 @@
     .band-continue{padding-top:44px;padding-bottom:56px}
     .band-after-hero{margin-top:82px}
     .band-after-hero::after{top:-82px;height:82px}
-    #foundation::after,#cat-foundation::after,.dark-solo::before{top:-48px;height:48px}
   }
 
   /* Press feedback: every box answers a click or tap */
@@ -581,12 +576,12 @@
     h1.hero-title .line{display:block}
     h1 .outline{-webkit-text-stroke-width:1px}
     .lede{font-size:16.5px;line-height:1.68;margin-top:22px}
-    .hero-cta{display:grid;grid-template-columns:1fr;gap:10px;margin-top:26px;margin-bottom:6px}
+    .hero-cta{display:grid;grid-template-columns:1fr;gap:10px;margin-top:28px;margin-bottom:0}
     .hero-cta .btn{min-height:54px;padding:13px 18px;font-size:15.5px;white-space:normal;text-align:center}
     .hero-cta .btn-ghost{min-height:50px;font-size:15px}
-    .hero-social{gap:2px 26px;margin-bottom:18px}
+    .hero-social{gap:2px 26px;margin-top:16px;margin-bottom:12px}
     .hero-social a{min-height:48px;padding:10px 4px;font-size:15px}
-    .hero-meta{margin-top:22px;gap:8px 18px;font-size:13px;line-height:1.55}
+    .hero-meta{margin-top:2px;gap:8px 18px;font-size:13px;line-height:1.55}
 
     /* Identity card: label above value, no cramped columns, no tilt */
     .idcard{transform:none;border-radius:22px}
@@ -761,7 +756,7 @@
       <div class="reveal">
         <p class="lede">I am <strong>Yasi Mohammadi</strong>. I spent two years as a <strong>Senior SEO Specialist</strong> learning how production websites really behave, from crawling and indexation to architecture and content. Now I am building <strong>cybersecurity foundations in public</strong>, starting from that same ground: how systems work, before how they break.</p>
         <div class="hero-cta">
-          <a class="btn btn-solid" href="#projects" data-projects>Explore Projects <span class="arr" aria-hidden="true">↗</span></a>
+          <a class="btn btn-violet" href="#projects" data-projects>Explore Projects <span class="arr" aria-hidden="true">↗</span></a>
           <a class="btn btn-ghost" href="/resume/Yasi-Mohammadi.pdf" download>Download CV</a>
         </div>
         <div class="hero-social">
